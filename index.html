@@ -102,6 +102,41 @@
     color: var(--accent-ink);
     border-color: transparent;
   }
+  .promo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    padding: 7px 12px;
+    margin: 0 0 10px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .promo-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .promo-bar strong {
+    font-weight: 800;
+  }
   .search-row {
     display: flex;
     gap: 8px;
@@ -723,6 +758,10 @@
         <button class="icon-btn" id="openSettings" style="display:none">⚙️ 판매설정</button>
         <button class="icon-btn primary" id="openCartTop">🛒 장바구니 <span id="cartBadgeTop">0</span></button>
       </div>
+    </div>
+    <div class="promo-bar" id="promoBar" role="note" aria-label="이벤트: 3개 이상 구매 시 택배비 무료">
+      <span class="promo-label">🎉 EVENT</span>
+      <span>3개 이상 구매 시 <strong>택배비 무료!</strong></span>
     </div>
     <div class="search-row">
       <div class="search-box">
