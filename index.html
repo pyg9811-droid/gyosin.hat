@@ -726,7 +726,7 @@
     </div>
     <div class="search-row">
       <div class="search-box">
-        <input type="search" id="searchInput" placeholder="번호(예: 15, 302) 또는 키워드(속귀, 양면, 벙거지) 검색">
+        <input type="search" id="searchInput" enterkeyhint="search" placeholder="번호(예: 15, 302) 또는 키워드(속귀, 양면, 벙거지) 검색">
       </div>
       <button class="toggle-chip" id="hideSoldOut">품절 제외</button>
     </div>
@@ -1112,17 +1112,32 @@ function renderCats() {
   }
 }
 
+function parseSearchNumber(raw) {
+  /* "No.15", "#15", "경신모자 15", "15번" 같은 입력에서 순수 번호만 뽑는다 */
+  let s = String(raw || "").trim().toLowerCase();
+  if (!s) return "";
+  s = s.replace(/경신모자/g, "").replace(/no\.?/g, "").replace(/#/g, "").replace(/번/g, "");
+  s = s.replace(/\s+/g, "");
+  return /^\d+$/.test(s) ? s : "";
+}
+
 function filteredItems() {
   const q = state.query.trim().toLowerCase();
-  return CATALOG.filter(it => {
+  const numQ = parseSearchNumber(q);
+  const list = CATALOG.filter(it => {
     if (state.cat !== "전체" && it.cat !== state.cat) return false;
     if (state.hideSoldOut && it.soldOut) return false;
     if (q) {
-      const hay = `${it.id}번 ${it.cat} ${it.note || ""}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+      const hay = `경신모자 ${it.id}번 no.${it.id} #${it.id} ${it.cat} ${it.note || ""}`.toLowerCase();
+      if (!hay.includes(q) && !(numQ && String(it.id) === numQ)) return false;
     }
     return true;
   });
+  if (numQ) {
+    /* 번호가 정확히 일치하는 모자를 결과 맨 앞으로 */
+    list.sort((a, b) => (String(a.id) === numQ ? 0 : 1) - (String(b.id) === numQ ? 0 : 1));
+  }
+  return list;
 }
 
 function pairThumbHtml(id){
@@ -1306,11 +1321,29 @@ document.getElementById("detailAddBtn").onclick = () => {
   showToast(`${activeItem.id}번 모자를 담았어요`);
 };
 
-document.getElementById("searchInput").oninput = (e) => {
-  state.query = e.target.value;
-  state.limit = 30;
+const searchEl = document.getElementById("searchInput");
+function applySearch(raw) {
+  const next = String(raw == null ? "" : raw);
+  if (next !== state.query) state.limit = 30;
+  state.query = next;
+  if (next.trim() && state.cat !== "전체") {
+    /* 검색어를 넣으면 카테고리 필터를 풀고 전체 상품에서 찾는다 */
+    state.cat = "전체";
+    state.limit = 30;
+    renderCats();
+  }
   renderGrid();
-};
+}
+["input", "change", "search"].forEach(evt => {
+  searchEl.addEventListener(evt, (e) => applySearch(e.target.value));
+});
+searchEl.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.keyCode === 13) {
+    e.preventDefault();
+    applySearch(e.target.value);
+    e.target.blur();
+  }
+});
 
 document.getElementById("hideSoldOut").onclick = (e) => {
   state.hideSoldOut = !state.hideSoldOut;
