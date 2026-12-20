@@ -1382,7 +1382,9 @@ document.getElementById("detailAddBtn").onclick = () => {
 const searchEl = document.getElementById("searchInput");
 function applySearch(raw) {
   const next = String(raw == null ? "" : raw);
-  if (next !== state.query) state.limit = 30;
+  /* 검색어가 그대로면(검색창에서 손을 떼며 생기는 change 등) 다시 그리지 않는다 — 그 사이 카드 탭이 취소되지 않게 */
+  if (next === state.query) return;
+  state.limit = 30;
   state.query = next;
   if (next.trim() && state.cat !== "전체") {
     /* 검색어를 넣으면 카테고리 필터를 풀고 전체 상품에서 찾는다 */
