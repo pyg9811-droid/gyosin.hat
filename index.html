@@ -1107,7 +1107,18 @@ function renderCats() {
     const btn = document.createElement("button");
     btn.className = "cat-pill" + (state.cat === c ? " active" : "");
     btn.innerHTML = `${c}<span class="cat-count">${counts[c] || 0}</span>`;
-    btn.onclick = () => { state.cat = c; state.limit = 30; renderCats(); renderGrid(); };
+    btn.onclick = () => {
+      state.cat = c;
+      state.limit = 30;
+      /* 카테고리를 누르면 검색어를 비우고 그 카테고리를 보여 준다 */
+      if (state.query) {
+        state.query = "";
+        const se = document.getElementById("searchInput");
+        if (se) se.value = "";
+      }
+      renderCats();
+      renderGrid();
+    };
     bar.appendChild(btn);
   }
 }
