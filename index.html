@@ -750,6 +750,185 @@
   }
   .pw-msg.err { color: var(--sold); }
   .pw-msg.ok { color: var(--accent); }
+
+  /* ── 📊 매출관리 (관리자 전용) ─────────────────────────────────── */
+  @media (max-width: 560px) {
+    body.admin-on .topbar { flex-wrap: wrap; }
+    body.admin-on .top-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+  }
+  @media (max-width: 480px) {
+    body.admin-on .top-actions .icon-btn { padding: 6px 9px; font-size: 12px; gap: 4px; }
+  }
+  .sales-sheet { max-width: 640px; }
+  .sales-notice {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin: 0 0 14px;
+    word-break: keep-all;
+  }
+  .sales-section { margin-top: 20px; }
+  .sales-h3 {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sales-count { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .sales-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sales-form-grid .field { margin-bottom: 0; }
+  .sales-form-grid .field.full { grid-column: 1 / -1; }
+  .sales-form-grid input[type="date"],
+  .sales-form-grid input[type="month"],
+  .sales-month-pick { color-scheme: light dark; }
+  .sales-prod-results {
+    display: none;
+    margin-top: 6px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+    max-height: 230px;
+    overflow-y: auto;
+  }
+  .sales-prod-results.open { display: block; }
+  .sales-prod-item {
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: none;
+    color: var(--ink);
+    text-align: left;
+    padding: 9px 11px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.4;
+    min-height: 44px;
+  }
+  .sales-prod-item:last-child { border-bottom: none; }
+  .sales-prod-item:active { background: var(--surface-2); }
+  .sales-prod-item small { display: block; color: var(--muted); font-size: 11.5px; }
+  .sales-prod-empty { padding: 10px 11px; font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .sales-picked {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .sales-picked.show { display: block; }
+  .sales-picked small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .sales-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sales-filter .cat-pill { padding: 7px 12px; font-size: 13px; min-height: 36px; }
+  .sales-month-pick {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    min-height: 36px;
+  }
+  .sales-kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  @media (min-width: 560px) {
+    .sales-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .sales-kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 11px;
+    min-width: 0;
+  }
+  .sales-kpi .k-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .sales-kpi .k-val { font-size: 17px; font-weight: 800; margin-top: 2px; letter-spacing: -0.01em; word-break: keep-all; }
+  .sales-kpi .k-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; word-break: keep-all; }
+  .sales-kpi.accent .k-val { color: var(--accent); }
+  .sales-chart-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 8px 4px;
+  }
+  .sales-chart-wrap svg { display: block; width: 100%; height: auto; }
+  .sales-top-row, .sales-cat-list { display: flex; flex-direction: column; gap: 9px; }
+  .sales-top-item { display: flex; flex-direction: column; gap: 4px; }
+  .sales-top-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+  .sales-top-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 11px;
+    font-weight: 800;
+    margin-right: 5px;
+    flex-shrink: 0;
+  }
+  .sales-top-name { font-weight: 600; flex: 1; min-width: 0; word-break: keep-all; }
+  .sales-top-val { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  .sales-bar-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+  .sales-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+  .sales-cat-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+  .sales-cat-name { width: 96px; flex-shrink: 0; word-break: keep-all; font-weight: 600; line-height: 1.3; }
+  .sales-cat-track { flex: 1; min-width: 0; }
+  .sales-cat-val { width: 104px; flex-shrink: 0; text-align: right; color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  .sales-list { display: flex; flex-direction: column; gap: 6px; }
+  .sales-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .sales-row-main { flex: 1; min-width: 0; }
+  .sales-row-title { font-size: 12.5px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+  .sales-row-meta { font-size: 11.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .sales-del {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 36px;
+    font-family: inherit;
+    flex-shrink: 0;
+  }
+  .sales-del.confirming { background: var(--sold); color: #fff; border-color: var(--sold); }
+  .sales-empty { font-size: 12.5px; color: var(--muted); padding: 14px 4px; text-align: center; word-break: keep-all; }
+  .sales-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sales-actions .btn-ghost { width: auto; flex: 1 1 120px; padding: 11px 10px; font-size: 13px; }
+  .sales-actions .btn-ghost.danger { color: var(--sold); }
+  .sales-actions .btn-ghost.danger.armed { background: var(--sold); color: #fff; border-color: var(--sold); }
 </style>
 </head>
 <body>
@@ -761,8 +940,9 @@
         <div class="brand-sub" id="shopSub">2026 가을·겨울 컬렉션 · 전 품목 카탈로그</div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="lockAdmin" style="display:none">🔒 관리자 잠금</button>
         <button class="icon-btn" id="openSettings" style="display:none">⚙️ 판매설정</button>
+        <button class="icon-btn" id="openSales" style="display:none">📊 매출관리</button>
+        <button class="icon-btn" id="lockAdmin" style="display:none">🔒 관리자 잠금</button>
         <button class="icon-btn primary" id="openCartTop">🛒 장바구니 <span id="cartBadgeTop">0</span></button>
       </div>
     </div>
@@ -931,6 +1111,92 @@
   </div>
 </div>
 
+<!-- Sales Management Modal (관리자 전용 — ?admin=... 로 들어가 비밀번호를 풀었을 때만 열 수 있다) -->
+<div class="modal-backdrop" id="salesModal">
+  <div class="sheet sales-sheet">
+    <div class="sheet-head">
+      <h2>📊 매출관리</h2>
+      <button class="close-btn" data-close="salesModal">✕</button>
+    </div>
+    <p class="sales-notice">※ 주문 내역은 이 기기 브라우저에만 저장돼요. 다른 기기에서 보려면 아래 '엑셀(CSV) 저장'을 눌러 백업해 주세요.</p>
+
+    <div class="sales-section" style="margin-top:0;">
+      <h3 class="sales-h3">➕ 주문(매출) 입력</h3>
+      <div class="sales-form-grid">
+        <div class="field">
+          <label for="salDate">주문 날짜</label>
+          <input type="date" id="salDate">
+        </div>
+        <div class="field">
+          <label for="salQty">수량</label>
+          <input type="number" id="salQty" min="1" step="1" value="1" inputmode="numeric">
+        </div>
+        <div class="field full">
+          <label for="salProdSearch">상품 찾기 · 선택 (번호 또는 이름)</label>
+          <input type="search" id="salProdSearch" autocomplete="off" enterkeyhint="search" placeholder="예: 481, 트위드 헌팅캡">
+          <div class="sales-prod-results" id="salProdResults"></div>
+          <div class="sales-picked" id="salPicked"></div>
+        </div>
+        <div class="field">
+          <label for="salSale">총 판매액 (원)</label>
+          <input type="number" id="salSale" min="0" step="100" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="salCost">총 원가 (원)</label>
+          <input type="number" id="salCost" min="0" step="100" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="field full">
+          <label for="salMemo">메모 (선택)</label>
+          <input type="text" id="salMemo" placeholder="예: 당근 고객, 전화 주문, 배송비 포함">
+        </div>
+      </div>
+      <button class="btn-block" id="salAddBtn" type="button" style="margin-top:12px;">매출 추가</button>
+    </div>
+
+    <div class="sales-section">
+      <h3 class="sales-h3">📅 기간 · 매출 요약</h3>
+      <div class="sales-filter" id="salFilterBar">
+        <button class="cat-pill" data-sal-filter="this" type="button">이번 달</button>
+        <button class="cat-pill" data-sal-filter="last" type="button">지난 달</button>
+        <button class="cat-pill" data-sal-filter="all" type="button">전체</button>
+        <input type="month" class="sales-month-pick" id="salMonthPick" aria-label="다른 달 보기">
+      </div>
+      <div class="sales-kpis" id="salKpis"></div>
+    </div>
+
+    <div class="sales-section">
+      <h3 class="sales-h3" id="salTrendTitle">📈 일별 매출 추이</h3>
+      <div class="sales-chart-wrap" id="salTrend"></div>
+    </div>
+
+    <div class="sales-section">
+      <h3 class="sales-h3">🏆 인기 모자 TOP 5</h3>
+      <div class="sales-top-row" id="salTop"></div>
+    </div>
+
+    <div class="sales-section">
+      <h3 class="sales-h3">🗂️ 카테고리별 매출 비중</h3>
+      <div class="sales-cat-list" id="salCats"></div>
+    </div>
+
+    <div class="sales-section">
+      <h3 class="sales-h3">🧾 주문 내역 <span class="sales-count" id="salCount"></span></h3>
+      <div class="sales-list" id="salList"></div>
+    </div>
+
+    <div class="sales-section">
+      <h3 class="sales-h3">💾 저장 · 백업</h3>
+      <div class="sales-actions">
+        <button class="btn-ghost" id="salCsvBtn" type="button">엑셀(CSV) 저장</button>
+        <button class="btn-ghost" id="salJsonBtn" type="button">백업(JSON)</button>
+        <button class="btn-ghost" id="salImportBtn" type="button">불러오기</button>
+        <button class="btn-ghost danger" id="salClearBtn" type="button">전체 비우기</button>
+      </div>
+      <input type="file" id="salImportFile" accept=".json,application/json" style="display:none">
+    </div>
+  </div>
+</div>
+
 <footer class="site-footer">
   <div class="wrap">
     <div class="biz-info">
@@ -1067,6 +1333,12 @@ const state = {
   hideSoldOut: false,
   limit: 30,
   cart: {},
+  sales: [],
+  salesFilter: "this",
+  salesPickMonth: "",
+  salesPickPid: null,
+  salesPendingDel: null,
+  salesPendingClear: false,
   settings: {
     shopName: "경신모자 온라인 스토어",
     shopSub: "2026 가을·겨울 컬렉션 · 전 품목 카탈로그",
@@ -1080,6 +1352,13 @@ function loadSaved() {
   try {
     const rawSettings = localStorage.getItem("gs_settings");
     if (rawSettings) Object.assign(state.settings, JSON.parse(rawSettings));
+    try {
+      const rawSales = localStorage.getItem(GS_SALES_KEY);
+      if (rawSales) {
+        const arr = JSON.parse(rawSales);
+        if (Array.isArray(arr)) state.sales = arr.map(normalizeSale).filter(Boolean);
+      }
+    } catch (e) {}
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (k && k.startsWith("gs_cart_")) {
@@ -1476,12 +1755,440 @@ document.querySelectorAll(".modal-backdrop").forEach(bd => {
   bd.onclick = (e) => { if (e.target === bd) bd.classList.remove("open"); };
 });
 
+/* ── 📊 매출관리 (관리자 전용) ─────────────────────────────────────
+   주문 내역은 이 브라우저의 localStorage `gs_sales_v1` 에 저장한다.
+   화면(《📊 매출관리》 버튼·모달)은 IS_ADMIN === true 일 때만 나타난다. */
+const GS_SALES_KEY = "gs_sales_v1";
+
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function pad2(n) { return String(n).padStart(2, "0"); }
+function dateStr(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function todayStr() { return dateStr(new Date()); }
+function thisMonthStr() { return todayStr().slice(0, 7); }
+function lastMonthStr() {
+  const now = new Date();
+  const d = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+}
+function shortWon(n) {
+  const v = Math.round(Math.abs(Number(n) || 0));
+  if (v >= 100000000) return (v / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
+  if (v >= 10000) return (v / 10000).toFixed(1).replace(/\.0$/, "") + "만";
+  return String(v);
+}
+function fmtWonShort(n) {
+  const v = Math.round(Number(n) || 0);
+  return Math.abs(v) >= 10000 ? (v < 0 ? "-" : "") + shortWon(v) + "원" : fmtWon(v);
+}
+
+function normalizeSale(x) {
+  if (!x || typeof x !== "object") return null;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(x.date || "")) ? String(x.date) : "";
+  if (!date) return null;
+  const qty = Math.max(1, Math.round(Number(x.qty) || 1));
+  const sale = Math.max(0, Math.round(Number(x.sale) || 0));
+  const cost = Math.max(0, Math.round(Number(x.cost) || 0));
+  return {
+    id: String(x.id || ("s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7))),
+    date: date,
+    pid: Number(x.pid) || 0,
+    name: String(x.name || ""),
+    cat: String(x.cat || "기타"),
+    qty: qty,
+    sale: sale,
+    cost: cost,
+    memo: String(x.memo || "").slice(0, 100),
+    created: Number(x.created) || Date.now()
+  };
+}
+function saveSales() {
+  try { localStorage.setItem(GS_SALES_KEY, JSON.stringify(state.sales)); return true; } catch (e) { return false; }
+}
+function salesPeriodMonth() {
+  if (state.salesFilter === "this") return thisMonthStr();
+  if (state.salesFilter === "last") return lastMonthStr();
+  if (state.salesFilter === "pick") return state.salesPickMonth || thisMonthStr();
+  return "";
+}
+function filteredSales() {
+  const m = salesPeriodMonth();
+  const list = state.sales.filter(s => !m || String(s.date).slice(0, 7) === m);
+  return list.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.created - a.created)));
+}
+
+/* ── 입력 폼 ── */
+function salesRecalcFromQty() {
+  const it = CATALOG.find(x => x.id === Number(state.salesPickPid));
+  if (!it) return;
+  const qtyEl = document.getElementById("salQty");
+  const qty = Math.max(1, Math.round(Number(qtyEl && qtyEl.value) || 1));
+  const saleEl = document.getElementById("salSale");
+  const costEl = document.getElementById("salCost");
+  if (saleEl) saleEl.value = String(calcPrice(it.price) * qty);
+  if (costEl) costEl.value = String(it.price * qty);
+}
+function salesPickProduct(pid) {
+  const it = CATALOG.find(x => x.id === Number(pid));
+  if (!it) return;
+  state.salesPickPid = it.id;
+  const qtyEl = document.getElementById("salQty");
+  if (qtyEl) qtyEl.value = String(Math.max(1, Math.round(Number(qtyEl.value) || 1)));
+  salesRecalcFromQty();
+  const picked = document.getElementById("salPicked");
+  if (picked) {
+    picked.innerHTML = "선택한 상품: <b>No." + it.id + " · " + escHtml(it.name || "") + "</b> (" + escHtml(it.cat) + ")"
+      + "<small>판매가 " + fmtWon(calcPrice(it.price)) + " · 원가(블로그 기준가) " + fmtWon(it.price) + " — 수량을 바꾸면 자동으로 다시 계산해요.</small>";
+    picked.classList.add("show");
+  }
+  const res = document.getElementById("salProdResults");
+  if (res) { res.classList.remove("open"); res.innerHTML = ""; }
+  const s = document.getElementById("salProdSearch");
+  if (s) s.value = it.id + " · " + (it.name || "");
+}
+function salesSearchProducts(raw) {
+  const q = String(raw || "").trim().toLowerCase();
+  const res = document.getElementById("salProdResults");
+  if (!res) return;
+  if (!q) { res.classList.remove("open"); res.innerHTML = ""; return; }
+  const numQ = parseSearchNumber(q);
+  let list = CATALOG.filter(it => {
+    const hay = (it.id + " " + it.id + "번 no." + it.id + " #" + it.id + " " + (it.name || "") + " " + it.cat).toLowerCase();
+    return hay.includes(q) || (numQ && String(it.id) === numQ);
+  });
+  if (numQ) list.sort((a, b) => (String(a.id) === numQ ? 0 : 1) - (String(b.id) === numQ ? 0 : 1) || a.id - b.id);
+  else list.sort((a, b) => a.id - b.id);
+  const shown = list.slice(0, 8);
+  if (!shown.length) {
+    res.innerHTML = "<div class=\"sales-prod-empty\">찾는 상품이 없어요. 번호나 이름을 다르게 입력해 보세요.</div>";
+  } else {
+    res.innerHTML = shown.map(it => "<button class=\"sales-prod-item\" type=\"button\" data-sal-pid=\"" + it.id + "\"><span>No." + it.id + " · " + escHtml(it.name || "") + "</span><small>" + escHtml(it.cat) + " · 판매가 " + fmtWon(calcPrice(it.price)) + "원" + (it.soldOut ? " · 품절 표시" : "") + "</small></button>").join("")
+      + (list.length > shown.length ? "<div class=\"sales-prod-empty\">검색 결과 " + list.length + "개 중 앞 " + shown.length + "개만 보여요. 번호로 좁혀 보세요.</div>" : "");
+  }
+  res.classList.add("open");
+  res.querySelectorAll("[data-sal-pid]").forEach(b => { b.onclick = () => salesPickProduct(Number(b.dataset.salPid)); });
+}
+function resetSalesForm() {
+  state.salesPickPid = null;
+  const s = document.getElementById("salProdSearch"); if (s) s.value = "";
+  const res = document.getElementById("salProdResults"); if (res) { res.classList.remove("open"); res.innerHTML = ""; }
+  const picked = document.getElementById("salPicked"); if (picked) { picked.classList.remove("show"); picked.innerHTML = ""; }
+  const q = document.getElementById("salQty"); if (q) q.value = "1";
+  const sa = document.getElementById("salSale"); if (sa) sa.value = "";
+  const co = document.getElementById("salCost"); if (co) co.value = "";
+  const me = document.getElementById("salMemo"); if (me) me.value = "";
+}
+function addSaleFromForm() {
+  const dateEl = document.getElementById("salDate");
+  const date = String(dateEl && dateEl.value || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { showToast("주문 날짜를 넣어 주세요"); return false; }
+  const it = CATALOG.find(x => x.id === Number(state.salesPickPid));
+  if (!it) { showToast("상품을 먼저 검색해서 선택해 주세요"); return false; }
+  const qtyEl = document.getElementById("salQty");
+  const saleEl = document.getElementById("salSale");
+  const costEl = document.getElementById("salCost");
+  const memoEl = document.getElementById("salMemo");
+  const qty = Math.max(1, Math.round(Number(qtyEl && qtyEl.value) || 1));
+  const sale = Math.max(0, Math.round(Number(saleEl && saleEl.value) || 0));
+  const cost = Math.max(0, Math.round(Number(costEl && costEl.value) || 0));
+  if (!sale) { showToast("총 판매액을 넣어 주세요"); return false; }
+  const entry = {
+    id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    date: date, pid: it.id, name: it.name || "", cat: it.cat,
+    qty: qty, sale: sale, cost: cost,
+    memo: String(memoEl && memoEl.value || "").trim().slice(0, 100),
+    created: Date.now()
+  };
+  state.sales.push(entry);
+  if (!saveSales()) {
+    state.sales.pop();
+    showToast("저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요");
+    return false;
+  }
+  resetSalesForm();
+  renderSales();
+  showToast("매출을 추가했어요 · No." + it.id + " " + (it.name || ""));
+  return true;
+}
+
+/* ── 요약 · 차트 ── */
+function renderSalesKpis(list) {
+  const holder = document.getElementById("salKpis");
+  if (!holder) return;
+  let totalSale = 0, totalCost = 0, totalQty = 0;
+  for (const s of list) { totalSale += s.sale; totalCost += s.cost; totalQty += s.qty; }
+  const margin = totalSale - totalCost;
+  const aov = list.length ? Math.round(totalSale / list.length) : 0;
+  const rate = totalSale > 0 ? Math.round((margin / totalSale) * 1000) / 10 : 0;
+  const avgQty = list.length ? Math.round((totalQty / list.length) * 10) / 10 : 0;
+  holder.innerHTML = ""
+    + "<div class=\"sales-kpi\"><div class=\"k-label\">총 매출</div><div class=\"k-val\">" + fmtWon(totalSale) + "</div><div class=\"k-sub\">" + list.length + "건 기준</div></div>"
+    + "<div class=\"sales-kpi accent\"><div class=\"k-label\">예상 순마진</div><div class=\"k-val\">" + fmtWon(margin) + "</div><div class=\"k-sub\">원가 " + fmtWon(totalCost) + (totalSale > 0 ? " · 마진율 " + rate + "%" : "") + "</div></div>"
+    + "<div class=\"sales-kpi\"><div class=\"k-label\">판매 건수 · 수량</div><div class=\"k-val\">" + list.length + "건 · " + totalQty + "개</div><div class=\"k-sub\">한 건에 평균 " + avgQty + "개</div></div>"
+    + "<div class=\"sales-kpi\"><div class=\"k-label\">평균 객단가</div><div class=\"k-val\">" + fmtWon(aov) + "</div><div class=\"k-sub\">총매출 ÷ 건수</div></div>";
+}
+function salesBarSvg(data, unit, showValueLabels) {
+  const W = 320, H = 150, top = 22, bottom = 24, left = 2, right = 2;
+  const plotH = H - top - bottom;
+  const n = Math.max(1, data.length);
+  const maxVal = Math.max(1, ...data.map(d => d.val));
+  const slotW = (W - left - right) / n;
+  const barW = Math.max(2, Math.min(26, slotW * 0.62));
+  let maxIdx = -1, maxReal = 0;
+  data.forEach((d, i) => { if (d.val > maxReal) { maxReal = d.val; maxIdx = i; } });
+  let bars = "", labels = "";
+  data.forEach((d, i) => {
+    const has = d.val > 0;
+    const h = has ? Math.max(2, Math.round((d.val / maxVal) * plotH)) : 1;
+    const x = left + i * slotW + (slotW - barW) / 2;
+    const y = top + plotH - h;
+    bars += "<rect x=\"" + x.toFixed(1) + "\" y=\"" + y.toFixed(1) + "\" width=\"" + barW.toFixed(1) + "\" height=\"" + h.toFixed(1) + "\" rx=\"" + Math.min(3, barW / 2).toFixed(1) + "\" style=\"fill:" + (has ? "var(--accent)" : "var(--border)") + "\"><title>" + escHtml(d.full) + " · " + fmtWon(d.val) + "</title></rect>";
+    if (showValueLabels && has) {
+      bars += "<text x=\"" + (x + barW / 2).toFixed(1) + "\" y=\"" + (y - 4).toFixed(1) + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" style=\"fill:var(--ink)\">" + shortWon(d.val) + "</text>";
+    }
+    const showX = n <= 12 || i === 0 || (i + 1) % 5 === 0 || i === n - 1;
+    if (showX) {
+      labels += "<text x=\"" + (x + barW / 2).toFixed(1) + "\" y=\"" + (H - 8) + "\" text-anchor=\"middle\" font-size=\"" + (n <= 12 ? 9.5 : 8.5) + "\" style=\"fill:var(--muted)\">" + escHtml(d.label) + "</text>";
+    }
+  });
+  const baseY = top + plotH;
+  const line = "<line x1=\"" + left + "\" y1=\"" + baseY + "\" x2=\"" + (W - right) + "\" y2=\"" + baseY + "\" stroke-width=\"1\" style=\"stroke:var(--border)\"/>";
+  let cap = "";
+  if (maxIdx >= 0) {
+    cap = "<text x=\"" + (W - right) + "\" y=\"12\" text-anchor=\"end\" font-size=\"9.5\" font-weight=\"700\" style=\"fill:var(--muted)\">최고 " + escHtml(data[maxIdx].full) + " · " + fmtWon(maxReal) + "</text>";
+  }
+  return "<svg viewBox=\"0 0 " + W + " " + H + "\" role=\"img\" aria-label=\"" + escHtml(unit) + " 매출 막대그래프\">" + cap + line + bars + labels + "</svg>";
+}
+function renderSalesTrend(list) {
+  const holder = document.getElementById("salTrend");
+  const titleEl = document.getElementById("salTrendTitle");
+  if (!holder) return;
+  if (state.salesFilter === "all") {
+    if (titleEl) titleEl.textContent = "📈 월별 매출 추이";
+    if (!list.length) { holder.innerHTML = "<div class=\"sales-empty\">아직 기록된 매출이 없어요. 위에서 첫 주문을 넣어 보세요.</div>"; return; }
+    const months = {};
+    for (const s of list) { const m = String(s.date).slice(0, 7); months[m] = (months[m] || 0) + s.sale; }
+    const keys = Object.keys(months).sort().slice(-12);
+    const data = keys.map(k => ({ label: k.slice(2, 4) + "." + k.slice(5, 7), full: k.slice(0, 4) + "년 " + Number(k.slice(5, 7)) + "월", val: months[k] }));
+    holder.innerHTML = salesBarSvg(data, "월별", true);
+    return;
+  }
+  if (titleEl) titleEl.textContent = "📈 일별 매출 추이";
+  const month = salesPeriodMonth() || thisMonthStr();
+  const yy = Number(month.slice(0, 4)), mm = Number(month.slice(5, 7));
+  const days = new Date(yy, mm, 0).getDate();
+  if (!list.length) { holder.innerHTML = "<div class=\"sales-empty\">" + yy + "년 " + mm + "월에는 기록된 매출이 없어요.</div>"; return; }
+  const vals = new Array(days).fill(0);
+  for (const s of list) { const d = Number(String(s.date).slice(8, 10)); if (d >= 1 && d <= days) vals[d - 1] += s.sale; }
+  const data = vals.map((v, i) => ({ label: String(i + 1), full: mm + "월 " + (i + 1) + "일", val: v }));
+  holder.innerHTML = salesBarSvg(data, "일별", days <= 12);
+}
+function renderSalesTop(list) {
+  const holder = document.getElementById("salTop");
+  if (!holder) return;
+  if (!list.length) { holder.innerHTML = "<div class=\"sales-empty\">이 기간에 판매한 모자가 없어요.</div>"; return; }
+  const map = {};
+  for (const s of list) {
+    const k = s.pid ? String(s.pid) : "x_" + s.name;
+    if (!map[k]) map[k] = { pid: s.pid, name: s.name || "", qty: 0, sale: 0 };
+    map[k].qty += s.qty; map[k].sale += s.sale;
+  }
+  const top = Object.values(map).sort((a, b) => b.qty - a.qty || b.sale - a.sale).slice(0, 5);
+  const maxSale = Math.max(1, ...top.map(t => t.sale));
+  holder.innerHTML = top.map((t, i) => "<div class=\"sales-top-item\"><div class=\"sales-top-head\"><span class=\"sales-top-name\"><span class=\"sales-top-rank\">" + (i + 1) + "</span>" + (t.pid ? "No." + t.pid + " · " : "") + escHtml(t.name || "이름 없음") + "</span><span class=\"sales-top-val\">" + t.qty + "개 · " + fmtWon(t.sale) + "</span></div><div class=\"sales-bar-track\"><div class=\"sales-bar-fill\" style=\"width:" + Math.max(4, Math.round((t.sale / maxSale) * 100)) + "%;\"></div></div></div>").join("");
+}
+function renderSalesCats(list) {
+  const holder = document.getElementById("salCats");
+  if (!holder) return;
+  if (!list.length) { holder.innerHTML = "<div class=\"sales-empty\">이 기간에 판매한 모자가 없어요.</div>"; return; }
+  const map = {};
+  let total = 0;
+  for (const s of list) { const c = s.cat || "기타"; map[c] = (map[c] || 0) + s.sale; total += s.sale; }
+  const rows = Object.entries(map).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  holder.innerHTML = rows.map(([cat, amt]) => {
+    const pct = total > 0 ? Math.round((amt / total) * 1000) / 10 : 0;
+    return "<div class=\"sales-cat-row\"><span class=\"sales-cat-name\">" + escHtml(cat) + "</span><div class=\"sales-cat-track sales-bar-track\"><div class=\"sales-bar-fill\" style=\"width:" + Math.max(4, Math.round((amt / max) * 100)) + "%;\"></div></div><span class=\"sales-cat-val\">" + pct + "% · " + fmtWonShort(amt) + "</span></div>";
+  }).join("");
+}
+function renderSalesList(list) {
+  const holder = document.getElementById("salList");
+  const cnt = document.getElementById("salCount");
+  if (cnt) cnt.textContent = list.length ? list.length + "건" : "";
+  if (!holder) return;
+  if (!list.length) { holder.innerHTML = "<div class=\"sales-empty\">이 기간의 주문 내역이 없어요.</div>"; return; }
+  holder.innerHTML = list.map(s => {
+    const margin = s.sale - s.cost;
+    const d = String(s.date).slice(5).replace("-", ".");
+    const isConfirm = state.salesPendingDel === s.id;
+    return "<div class=\"sales-row\"><div class=\"sales-row-main\"><div class=\"sales-row-title\">" + d + " · " + (s.pid ? "No." + s.pid + " · " : "") + escHtml(s.name || "") + " × " + s.qty + "개</div><div class=\"sales-row-meta\">판매 " + fmtWon(s.sale) + " · 원가 " + fmtWon(s.cost) + " · 마진 " + fmtWon(margin) + (s.memo ? " · " + escHtml(s.memo) : "") + "</div></div><button class=\"sales-del" + (isConfirm ? " confirming" : "") + "\" type=\"button\" data-sal-del=\"" + escHtml(s.id) + "\">" + (isConfirm ? "정말 삭제?" : "삭제") + "</button></div>";
+  }).join("");
+  holder.querySelectorAll("[data-sal-del]").forEach(b => { b.onclick = () => askDeleteSale(b.dataset.salDel); });
+}
+function renderSalesFilter() {
+  document.querySelectorAll("[data-sal-filter]").forEach(b => {
+    b.classList.toggle("active", b.dataset.salFilter === state.salesFilter);
+  });
+  const mp = document.getElementById("salMonthPick");
+  if (mp) mp.value = state.salesFilter === "pick" ? (state.salesPickMonth || thisMonthStr()) : "";
+}
+function renderSales() {
+  renderSalesFilter();
+  const list = filteredSales();
+  renderSalesKpis(list);
+  renderSalesTrend(list);
+  renderSalesTop(list);
+  renderSalesCats(list);
+  renderSalesList(list);
+}
+function openSales() {
+  if (!IS_ADMIN) return;
+  const dEl = document.getElementById("salDate");
+  if (dEl && !dEl.value) dEl.value = todayStr();
+  renderSales();
+  const sm = document.getElementById("salesModal");
+  if (sm) sm.classList.add("open");
+}
+
+/* ── 삭제 · 전체 비우기 (두 번 눌러 확인) ──
+   미니앱 화면에서는 confirm() 창이 뜨지 않고 항상 '아니오'로 돌아와서,
+   브라우저·미니앱 모두에서 같은 방식으로 두 번 누르면 지워지게 했다. */
+function askDeleteSale(id) {
+  if (state.salesPendingDel !== id) {
+    state.salesPendingDel = id;
+    renderSalesList(filteredSales());
+    clearTimeout(askDeleteSale._t);
+    askDeleteSale._t = setTimeout(() => {
+      if (state.salesPendingDel === id) { state.salesPendingDel = null; renderSalesList(filteredSales()); }
+    }, 3500);
+    return;
+  }
+  clearTimeout(askDeleteSale._t);
+  state.salesPendingDel = null;
+  state.sales = state.sales.filter(s => s.id !== id);
+  saveSales();
+  renderSales();
+  showToast("주문 내역을 삭제했어요");
+}
+function askClearSales() {
+  const btn = document.getElementById("salClearBtn");
+  if (!state.sales.length) { showToast("비울 매출 기록이 없어요"); return; }
+  if (!state.salesPendingClear) {
+    state.salesPendingClear = true;
+    if (btn) { btn.textContent = "한 번 더 누르면 전부 비워요"; btn.classList.add("armed"); }
+    clearTimeout(askClearSales._t);
+    askClearSales._t = setTimeout(() => {
+      state.salesPendingClear = false;
+      if (btn) { btn.textContent = "전체 비우기"; btn.classList.remove("armed"); }
+    }, 4000);
+    return;
+  }
+  clearTimeout(askClearSales._t);
+  state.salesPendingClear = false;
+  state.sales = [];
+  saveSales();
+  if (btn) { btn.textContent = "전체 비우기"; btn.classList.remove("armed"); }
+  renderSales();
+  showToast("매출 기록을 모두 비웠어요");
+}
+
+/* ── 엑셀(CSV) · JSON 백업 ── */
+function csvCell(v) {
+  const s = String(v == null ? "" : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function buildSalesCsv(list) {
+  const head = ["주문날짜", "상품번호", "상품명", "카테고리", "수량", "총판매액", "총원가", "순마진", "메모"];
+  const rows = list.slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.created - b.created)
+    .map(s => [s.date, s.pid || "", s.name || "", s.cat || "", s.qty, s.sale, s.cost, s.sale - s.cost, s.memo || ""].map(csvCell).join(","));
+  return "\uFEFF" + [head.join(",")].concat(rows).join("\r\n") + "\r\n";
+}
+function downloadTextFile(filename, text, mime) {
+  try {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    return true;
+  } catch (e) { return false; }
+}
+function exportSalesCsv() {
+  if (!state.sales.length) { showToast("저장할 매출 기록이 없어요"); return false; }
+  const ok = downloadTextFile("경신모자_매출기록_" + todayStr().replace(/-/g, "") + ".csv", buildSalesCsv(state.sales), "text/csv;charset=utf-8");
+  showToast(ok ? "엑셀(CSV) 파일을 저장했어요" : "저장하지 못했어요");
+  return ok;
+}
+function exportSalesJson() {
+  if (!state.sales.length) { showToast("백업할 매출 기록이 없어요"); return false; }
+  const payload = JSON.stringify({ app: "경신모자 매출관리", version: 1, exportedAt: new Date().toISOString(), sales: state.sales }, null, 1);
+  const ok = downloadTextFile("경신모자_매출백업_" + todayStr().replace(/-/g, "") + ".json", payload, "application/json");
+  showToast(ok ? "백업 파일을 저장했어요" : "저장하지 못했어요");
+  return ok;
+}
+function importSalesText(text) {
+  let obj;
+  try { obj = JSON.parse(String(text || "").replace(/^\uFEFF/, "")); } catch (e) { showToast("백업 파일을 읽지 못했어요"); return 0; }
+  const arr = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.sales) ? obj.sales : null);
+  if (!arr) { showToast("매출 백업 파일이 아니에요"); return 0; }
+  const have = new Set(state.sales.map(s => s.id));
+  let added = 0;
+  for (const raw of arr) {
+    const n = normalizeSale(raw);
+    if (!n || have.has(n.id)) continue;
+    have.add(n.id); state.sales.push(n); added++;
+  }
+  if (added) { saveSales(); renderSales(); }
+  showToast(added ? added + "건을 불러왔어요" : "새로 불러올 기록이 없어요");
+  return added;
+}
+
+document.getElementById("openSales").onclick = openSales;
+document.getElementById("salAddBtn").onclick = addSaleFromForm;
+const salSearchEl = document.getElementById("salProdSearch");
+if (salSearchEl) salSearchEl.addEventListener("input", (e) => salesSearchProducts(e.target.value));
+const salQtyEl = document.getElementById("salQty");
+if (salQtyEl) { salQtyEl.addEventListener("input", salesRecalcFromQty); salQtyEl.addEventListener("change", salesRecalcFromQty); }
+document.querySelectorAll("[data-sal-filter]").forEach(b => {
+  b.onclick = () => { state.salesFilter = b.dataset.salFilter; state.salesPendingDel = null; renderSales(); };
+});
+const salMonthPickEl = document.getElementById("salMonthPick");
+if (salMonthPickEl) salMonthPickEl.addEventListener("change", () => {
+  const v = String(salMonthPickEl.value || "");
+  if (!v) return;
+  state.salesPickMonth = v; state.salesFilter = "pick"; state.salesPendingDel = null; renderSales();
+});
+document.getElementById("salCsvBtn").onclick = exportSalesCsv;
+document.getElementById("salJsonBtn").onclick = exportSalesJson;
+document.getElementById("salImportBtn").onclick = () => { const f = document.getElementById("salImportFile"); if (f) f.click(); };
+document.getElementById("salImportFile").addEventListener("change", (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => { importSalesText(String(reader.result || "")); e.target.value = ""; };
+  reader.onerror = () => { showToast("파일을 읽지 못했어요"); e.target.value = ""; };
+  reader.readAsText(f);
+});
+document.getElementById("salClearBtn").onclick = askClearSales;
+
 /* ── 관리자 화면 열기/잠그기 ── */
 function applyAdminVisibility() {
   const settingsBtn = document.getElementById("openSettings");
   const lockBtn = document.getElementById("lockAdmin");
+  const salesBtn = document.getElementById("openSales");
   if (settingsBtn) settingsBtn.style.display = IS_ADMIN ? "inline-flex" : "none";
   if (lockBtn) lockBtn.style.display = IS_ADMIN ? "inline-flex" : "none";
+  if (salesBtn) salesBtn.style.display = IS_ADMIN ? "inline-flex" : "none";
+  try { if (IS_ADMIN) document.body.classList.add("admin-on"); else document.body.classList.remove("admin-on"); } catch (e) {}
+  if (!IS_ADMIN) {
+    const sm = document.getElementById("salesModal");
+    if (sm) sm.classList.remove("open");
+  }
   renderHeader();
 }
 
