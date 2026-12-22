@@ -844,6 +844,14 @@
     font-family: inherit;
     min-height: 36px;
   }
+  .sales-month-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
   .sales-kpis {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1159,7 +1167,7 @@
         <button class="cat-pill" data-sal-filter="this" type="button">이번 달</button>
         <button class="cat-pill" data-sal-filter="last" type="button">지난 달</button>
         <button class="cat-pill" data-sal-filter="all" type="button">전체</button>
-        <input type="month" class="sales-month-pick" id="salMonthPick" aria-label="다른 달 보기">
+        <label class="sales-month-label">다른 달 <input type="month" class="sales-month-pick" id="salMonthPick" aria-label="다른 달 보기"></label>
       </div>
       <div class="sales-kpis" id="salKpis"></div>
     </div>
@@ -1863,7 +1871,7 @@ function salesSearchProducts(raw) {
   if (!shown.length) {
     res.innerHTML = "<div class=\"sales-prod-empty\">찾는 상품이 없어요. 번호나 이름을 다르게 입력해 보세요.</div>";
   } else {
-    res.innerHTML = shown.map(it => "<button class=\"sales-prod-item\" type=\"button\" data-sal-pid=\"" + it.id + "\"><span>No." + it.id + " · " + escHtml(it.name || "") + "</span><small>" + escHtml(it.cat) + " · 판매가 " + fmtWon(calcPrice(it.price)) + "원" + (it.soldOut ? " · 품절 표시" : "") + "</small></button>").join("")
+    res.innerHTML = shown.map(it => "<button class=\"sales-prod-item\" type=\"button\" data-sal-pid=\"" + it.id + "\"><span>No." + it.id + " · " + escHtml(it.name || "") + "</span><small>" + escHtml(it.cat) + " · 판매가 " + fmtWon(calcPrice(it.price)) + (it.soldOut ? " · 품절 표시" : "") + "</small></button>").join("")
       + (list.length > shown.length ? "<div class=\"sales-prod-empty\">검색 결과 " + list.length + "개 중 앞 " + shown.length + "개만 보여요. 번호로 좁혀 보세요.</div>" : "");
   }
   res.classList.add("open");
@@ -1938,6 +1946,15 @@ function salesBarSvg(data, unit, showValueLabels) {
   let maxIdx = -1, maxReal = 0;
   data.forEach((d, i) => { if (d.val > maxReal) { maxReal = d.val; maxIdx = i; } });
   let bars = "", labels = "";
+  const xShow = new Set();
+  if (n <= 12) { for (let i = 0; i < n; i++) xShow.add(i); }
+  else {
+    xShow.add(0);
+    for (let i = 4; i < n; i += 5) xShow.add(i);
+    let last = -9;
+    xShow.forEach(i => { if (i > last) last = i; });
+    if (n - 1 - last >= 2) xShow.add(n - 1);
+  }
   data.forEach((d, i) => {
     const has = d.val > 0;
     const h = has ? Math.max(2, Math.round((d.val / maxVal) * plotH)) : 1;
@@ -1947,8 +1964,7 @@ function salesBarSvg(data, unit, showValueLabels) {
     if (showValueLabels && has) {
       bars += "<text x=\"" + (x + barW / 2).toFixed(1) + "\" y=\"" + (y - 4).toFixed(1) + "\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" style=\"fill:var(--ink)\">" + shortWon(d.val) + "</text>";
     }
-    const showX = n <= 12 || i === 0 || (i + 1) % 5 === 0 || i === n - 1;
-    if (showX) {
+    if (xShow.has(i)) {
       labels += "<text x=\"" + (x + barW / 2).toFixed(1) + "\" y=\"" + (H - 8) + "\" text-anchor=\"middle\" font-size=\"" + (n <= 12 ? 9.5 : 8.5) + "\" style=\"fill:var(--muted)\">" + escHtml(d.label) + "</text>";
     }
   });
