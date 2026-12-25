@@ -1930,7 +1930,7 @@ document.getElementById("openSettings").onclick = () => {
   document.getElementById("setShopName").value = state.settings.shopName;
   document.getElementById("setShopSub").value = state.settings.shopSub;
   document.getElementById("setShopPhone").value = state.settings.shopPhone || "010-4174-9812";
-  document.getElementById("setKakaoUrl").value = state.settings.kakaoUrl || "";
+  document.getElementById("setKakaoUrl").value = state.settings.kakaoUrl || DEFAULT_KAKAO_URL || "";
   document.getElementById("setMarginType").value = state.settings.marginType;
   document.getElementById("setMarginVal").value = state.settings.marginVal;
   document.getElementById("settingsModal").classList.add("open");
@@ -1975,8 +1975,11 @@ function normalizeKakaoUrl(raw) {
     return parsed.href;
   } catch (e) { return ""; }
 }
+/* 카카오톡 채널/오픈채팅 링크가 생기면 여기에 넣고 배포하면 모든 손님에게 적용된다.
+   (판매설정 입력값은 이 브라우저의 localStorage에만 저장되므로 손님 기기에는 전파되지 않는다.) */
+const DEFAULT_KAKAO_URL = "";
 function getKakaoUrl() {
-  return normalizeKakaoUrl(state.settings.kakaoUrl || "");
+  return normalizeKakaoUrl(state.settings.kakaoUrl || DEFAULT_KAKAO_URL);
 }
 function renderKakaoLinks() {
   const url = getKakaoUrl();
