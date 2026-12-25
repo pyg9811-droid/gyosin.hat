@@ -609,7 +609,7 @@
     min-height: 48px;
   }
   .btn-order-submit:active:not(:disabled) { transform: translateY(1px); }
-  .btn-order-submit:disabled { opacity: 0.7; cursor: default; }
+  .btn-order-submit:disabled { opacity: 0.9; cursor: default; box-shadow: none; }
   .order-submit-hint {
     font-size: 12px;
     line-height: 1.55;
@@ -2569,6 +2569,9 @@ function syncOrderSubmitState() {
   if (locked) {
     setOrderFormResult("ok", ORDER_SUCCESS_MSG);
   } else if (res && res.classList.contains("ok")) {
+    setOrderFormResult("", "");
+  } else if (res && (res.classList.contains("warn") || res.classList.contains("error")) && document.getElementById("buyerInfo").value.trim() && document.getElementById("buyerNote").value.trim()) {
+    /* 필수 입력을 채우면 이전 안내 배너를 지운다 */
     setOrderFormResult("", "");
   }
 }
