@@ -603,6 +603,49 @@
     cursor: pointer;
     margin-top: 8px;
   }
+  /* 📩 주문서 바로 보내기 (Google Forms 접수) */
+  .btn-order-submit {
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+    min-height: 48px;
+  }
+  .btn-order-submit:active:not(:disabled) { transform: translateY(1px); }
+  .btn-order-submit:disabled { opacity: 0.7; cursor: default; }
+  .order-submit-hint {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+    text-align: center;
+    margin: 8px 0 0;
+    word-break: keep-all;
+  }
+  .order-result {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .order-result.ok {
+    background: #E7F5EC;
+    color: #14532D;
+    border: 1px solid #9FD8B3;
+  }
+  .order-result.error {
+    background: #FDECEC;
+    color: #8A1C1C;
+    border: 1px solid #F0B4B4;
+  }
+  .order-result.warn {
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  @media (prefers-color-scheme: dark) {
+    .order-result.ok { background: #173526; color: #B7F0CB; border-color: #2F6B49; }
+    .order-result.error { background: #3A1D1D; color: #FFC9C9; border-color: #7A3A3A; }
+  }
   .cart-row {
     display: flex;
     align-items: center;
@@ -1258,7 +1301,8 @@
     <div class="order-notice">
       <strong>📦 주문 · 배송 · 결제 안내</strong>
       <ul>
-        <li>아래 <b>주문서를 꾹 눌러 복사</b>한 뒤 <b>문자</b> 또는 <b>카카오톡</b>으로 보내주세요. 받는 번호는 <a href="tel:01027189755">010-2718-9755</a>입니다.</li>
+        <li><b>📩 주문서 바로 보내기</b> 버튼을 누르면 주문이 사장님께 바로 접수돼요. 성함·연락처와 배송지를 꼭 적어 주세요.</li>
+        <li>또는 아래 <b>주문서를 꾹 눌러 복사</b>한 뒤 <b>문자</b> 또는 <b>카카오톡</b>으로 보내주세요. 받는 번호는 <a href="tel:01027189755">010-2718-9755</a>입니다.</li>
         <li><b>배송비</b>: 3개 이상 무료 / 2개 이하 <b>3,500원</b> (제주·도서산간 별도). <b>받으실 날짜</b>는 주문서를 확인한 뒤 바로 연락드려요.</li>
         <li><b>결제 방법</b>(계좌이체 등)은 주문 확인 후 안내드리고, 입금이 확인되면 발송해 드려요.</li>
         <li>재고·색상·사이즈는 주문 확인 때 함께 확인해 드려요. 급하시면 아래 <b>전화 주문</b> 버튼을 눌러 주세요.</li>
@@ -1266,18 +1310,21 @@
       </ul>
     </div>
     <div class="field">
-      <label>주문자 성함 / 연락처 (선택)</label>
+      <label for="buyerInfo">주문자 성함 / 연락처 (바로 주문 시 필수)</label>
       <input type="text" id="buyerInfo" placeholder="예: 홍길동 / 010-1234-5678">
     </div>
     <div class="field">
-      <label>배송지 / 요청사항 (선택)</label>
+      <label for="buyerNote">배송지 / 요청사항 (바로 주문 시 필수)</label>
       <input type="text" id="buyerNote" placeholder="예: 서울시 송파구 ... / 색상 검정 희망">
     </div>
     <div class="field">
       <label>자동 생성된 주문서 (꾹 눌러 복사 가능)</label>
       <pre id="orderText" style="white-space:pre-wrap;word-break:break-all;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;line-height:1.5;margin:0;user-select:all;-webkit-user-select:all;">장바구니에 상품을 담으면 주문서가 자동으로 만들어져요.</pre>
     </div>
-    <a id="telOrderLink" class="btn-block" style="text-align:center;text-decoration:none;display:block;" href="tel:01027189755">📞 사장님께 전화 주문하기 (010-2718-9755)</a>
+    <button type="button" id="submitOrderFormBtn" class="btn-block btn-order-submit">📩 주문서 바로 보내기 (접수 알림)</button>
+    <p class="order-submit-hint">버튼을 누르면 주문서가 사장님께 바로 접수돼요. 확인 후 입력하신 연락처로 입금 계좌와 발송 일정을 연락드립니다.</p>
+    <div id="orderFormResult" class="order-result" role="status" aria-live="polite" style="display:none;"></div>
+    <a id="telOrderLink" class="btn-block" style="text-align:center;text-decoration:none;display:block;margin-top:4px;" href="tel:01027189755">📞 사장님께 전화 주문하기 (010-2718-9755)</a>
     <p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0;">위 주문서를 꾹 눌러 복사한 뒤 문자(010-2718-9755)나 카톡으로 보내주셔도 됩니다.</p>
   </div>
 </div>
@@ -2261,6 +2308,7 @@ function openCart() {
     }
   }
   document.getElementById("cartModalTotal").textContent = fmtWon(total);
+  setOrderFormResult("", "");
   updateOrderText();
   document.getElementById("cartModal").classList.add("open");
 }
@@ -2452,11 +2500,157 @@ document.querySelectorAll("[data-kakao-link]").forEach(a => {
   });
 });
 
+/* ── 📩 주문서 바로 보내기 (Google Forms 자동 접수) ─────────────────
+   주문서 내용을 구글 폼 '[경신모자] 온라인 주문 접수'로 전송해 사장님께 접수된다.
+   아래 entry ID는 공개 viewform HTML의 FB_PUBLIC_LOAD_DATA_에서 확인한 실제 ID다.
+   (구글 폼에서 질문을 지우거나 다시 만들면 entry ID도 다시 확인해야 한다.) */
+const ORDER_FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdA2y8zrxb0n7MvhfF0RJ4DCnvCYTlMOSqSadX2EWK42Bo6IA/formResponse";
+const ORDER_FORM_ENTRY = {
+  buyer: "entry.2043135798",   /* 주문자 성함 / 연락처 (필수) */
+  note: "entry.909911209",     /* 배송지 / 요청사항 (필수) */
+  items: "entry.979763848",    /* 주문 내역 (필수 · 장문) */
+  summary: "entry.310427272"   /* 합계 안내 (선택) */
+};
+const ORDER_SUBMIT_LOCK_KEY = "gs_order_last_submit_v1";
+const ORDER_SUBMIT_LOCK_MS = 24 * 60 * 60 * 1000; /* 같은 주문 내용은 24시간 동안 다시 전송되지 않게 */
+const ORDER_SUBMIT_LABEL = "📩 주문서 바로 보내기 (접수 알림)";
+const ORDER_SUCCESS_MSG = "✅ 주문이 접수되었습니다! 확인 후 입력하신 연락처로 입금 계좌와 발송 일정을 연락드립니다.";
+const ORDER_FAIL_MSG = "전송에 실패했습니다. 아래 주문서를 복사해 문자(010-2718-9755)로 보내 주세요.";
+let orderSubmitting = false;
+let orderLastSubmit = null;
+try {
+  const rawLastSubmit = localStorage.getItem(ORDER_SUBMIT_LOCK_KEY);
+  if (rawLastSubmit) orderLastSubmit = JSON.parse(rawLastSubmit);
+} catch (e) { orderLastSubmit = null; }
+
+function setOrderFormResult(kind, msg) {
+  const el = document.getElementById("orderFormResult");
+  if (!el) return;
+  if (!msg) {
+    el.style.display = "none";
+    el.textContent = "";
+    el.className = "order-result";
+    return;
+  }
+  el.className = "order-result " + (kind || "warn");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function getOrderSummary() {
+  let kinds = 0, qtySum = 0, total = 0;
+  for (const [idStr, qty] of Object.entries(state.cart)) {
+    const it = CATALOG.find(x => x.id === Number(idStr));
+    if (!it || !(qty > 0)) continue;
+    kinds += 1;
+    qtySum += qty;
+    total += calcPrice(it.price) * qty;
+  }
+  if (!kinds) return "";
+  return `총 ${kinds}종 ${qtySum}개 · 총 합계 ${fmtWon(total)} (배송비 별도) · 배송비: 3개 이상 무료 / 2개 이하 3,500원 (제주·도서산간 별도)`;
+}
+
+function isOrderLocked() {
+  const box = document.getElementById("orderText");
+  if (!box || !Object.keys(state.cart).length) return false;
+  if (!orderLastSubmit || !orderLastSubmit.sig) return false;
+  if (orderLastSubmit.sig !== box.textContent) return false;
+  const at = Number(orderLastSubmit.at) || 0;
+  return (Date.now() - at) < ORDER_SUBMIT_LOCK_MS;
+}
+
+function syncOrderSubmitState() {
+  const btn = document.getElementById("submitOrderFormBtn");
+  if (!btn || orderSubmitting) return;
+  const locked = isOrderLocked();
+  btn.disabled = locked;
+  btn.textContent = locked ? "✅ 접수 완료" : ORDER_SUBMIT_LABEL;
+  const res = document.getElementById("orderFormResult");
+  if (locked) {
+    setOrderFormResult("ok", ORDER_SUCCESS_MSG);
+  } else if (res && res.classList.contains("ok")) {
+    setOrderFormResult("", "");
+  }
+}
+
+async function submitOrderToForm() {
+  if (orderSubmitting) return;
+  const btn = document.getElementById("submitOrderFormBtn");
+  if (!btn) return;
+  const hasItems = Object.entries(state.cart).some(([idStr, qty]) => Number(qty) > 0 && CATALOG.some(x => x.id === Number(idStr)));
+  if (!hasItems) {
+    setOrderFormResult("warn", "장바구니가 비어 있어요. 먼저 원하는 모자를 담아 주세요.");
+    showToast("장바구니가 비어 있어요");
+    const sheet = document.querySelector("#cartModal .sheet");
+    if (sheet) sheet.scrollTop = 0;
+    return;
+  }
+  const buyerEl = document.getElementById("buyerInfo");
+  const noteEl = document.getElementById("buyerNote");
+  const buyer = buyerEl.value.trim();
+  const note = noteEl.value.trim();
+  if (!buyer) {
+    setOrderFormResult("warn", "주문자 성함과 연락처를 먼저 입력해 주세요. (예: 홍길동 / 010-1234-5678)");
+    try { buyerEl.scrollIntoView({ block: "center" }); } catch (e) {}
+    buyerEl.focus();
+    return;
+  }
+  if (!note) {
+    setOrderFormResult("warn", "배송지와 요청사항을 먼저 입력해 주세요. (예: 서울시 송파구 ... / 색상 검정 희망)");
+    try { noteEl.scrollIntoView({ block: "center" }); } catch (e) {}
+    noteEl.focus();
+    return;
+  }
+  if (isOrderLocked()) {
+    syncOrderSubmitState();
+    return;
+  }
+
+  updateOrderText();
+  const orderText = document.getElementById("orderText").textContent;
+  const formData = new FormData();
+  formData.append(ORDER_FORM_ENTRY.buyer, buyer);
+  formData.append(ORDER_FORM_ENTRY.note, note);
+  formData.append(ORDER_FORM_ENTRY.items, orderText);
+  formData.append(ORDER_FORM_ENTRY.summary, getOrderSummary());
+
+  orderSubmitting = true;
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+  setOrderFormResult("", "");
+  let sent = false;
+  try {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 15000) : null;
+    const opts = { method: "POST", mode: "no-cors", body: formData };
+    if (ctrl) opts.signal = ctrl.signal;
+    await fetch(ORDER_FORM_RESPONSE_URL, opts);
+    if (timer) clearTimeout(timer);
+    sent = true;
+  } catch (e) {
+    sent = false;
+  }
+  orderSubmitting = false;
+  if (sent) {
+    orderLastSubmit = { sig: orderText, at: Date.now() };
+    try { localStorage.setItem(ORDER_SUBMIT_LOCK_KEY, JSON.stringify(orderLastSubmit)); } catch (e) {}
+    btn.disabled = true;
+    btn.textContent = "✅ 접수 완료";
+    setOrderFormResult("ok", ORDER_SUCCESS_MSG);
+    showToast("주문서를 보냈어요");
+  } else {
+    btn.disabled = false;
+    btn.textContent = ORDER_SUBMIT_LABEL;
+    setOrderFormResult("error", ORDER_FAIL_MSG);
+    showToast("전송에 실패했어요");
+  }
+}
+
 function updateOrderText() {
   const box = document.getElementById("orderText");
   if (!box) return;
   const entries = Object.entries(state.cart);
-  if (!entries.length) { box.textContent = "장바구니에 상품을 담으면 주문서가 자동으로 만들어져요."; return; }
+  if (!entries.length) { box.textContent = "장바구니에 상품을 담으면 주문서가 자동으로 만들어져요."; syncOrderSubmitState(); return; }
   let total = 0;
   const lines = [`[${state.settings.shopName} 주문서]`];
   for (const [idStr, qty] of entries) {
@@ -2481,9 +2675,12 @@ function updateOrderText() {
     telEl.href = `tel:${phoneClean}`;
     telEl.textContent = `📞 사장님께 전화 주문하기 (${phoneDisplay})`;
   }
+  syncOrderSubmitState();
 }
 document.getElementById("buyerInfo").oninput = updateOrderText;
 document.getElementById("buyerNote").oninput = updateOrderText;
+const submitOrderFormBtnEl = document.getElementById("submitOrderFormBtn");
+if (submitOrderFormBtnEl) submitOrderFormBtnEl.onclick = submitOrderToForm;
 
 document.querySelectorAll("[data-close]").forEach(btn => {
   btn.onclick = () => document.getElementById(btn.dataset.close).classList.remove("open");
