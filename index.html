@@ -1060,7 +1060,20 @@
     background: var(--surface);
     margin-bottom: 10px;
   }
-  .kakao-phone-box strong { font-size: 16px; letter-spacing: 0.01em; }
+  .kakao-phone-text { min-width: 0; }
+  .kakao-phone-text strong {
+    display: block;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .kakao-phone-text small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
   .kakao-phone-box button {
     border: none;
     background: var(--accent);
@@ -1390,7 +1403,10 @@
     </div>
     <p class="kakao-guide-text">카카오톡에서 <b>010-4174-9812</b> 번호 추가 후 문자로 보내신 주문서를 붙여 넣어 문의해 주세요.</p>
     <div class="kakao-phone-box">
-      <strong>010-4174-9812</strong>
+      <div class="kakao-phone-text">
+        <strong id="kakaoPhoneNumber">010-4174-9812</strong>
+        <small>길게 눌러 복사할 수 있어요</small>
+      </div>
       <button type="button" id="copyPhoneBtn">📋 번호 복사</button>
     </div>
     <a class="help-btn" href="tel:01041749812">📞 전화 문의 (010-4174-9812)</a>
@@ -1984,33 +2000,37 @@ function openKakaoGuide() {
   const m = document.getElementById("kakaoGuideModal");
   if (m) m.classList.add("open");
 }
-function fallbackCopyText(text, done) {
+/* 번호 복사 — 미니앱 화면에서는 clipboard 객체를 쓸 수 없어서,
+   번호를 선택(길게 눌러 복사 가능)해 두고 가능한 곳에서는 execCommand로 한 번에 복사한다. */
+function selectPhoneNumber() {
+  const el = document.getElementById("kakaoPhoneNumber");
+  if (!el) return;
+  try {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } catch (e) {}
+}
+function copyPhoneNumber() {
+  const phone = "010-4174-9812";
+  let copied = false;
   try {
     const ta = document.createElement("textarea");
-    ta.value = text;
+    ta.value = phone;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
     ta.style.top = "-1000px";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    ta.setSelectionRange(0, text.length);
-    const ok = document.execCommand("copy");
+    ta.setSelectionRange(0, phone.length);
+    copied = document.execCommand("copy");
     document.body.removeChild(ta);
-    if (ok) done();
-    else showToast("번호를 복사하지 못했어요. 010-4174-9812로 직접 연락해 주세요");
-  } catch (e) {
-    showToast("번호를 복사하지 못했어요. 010-4174-9812로 직접 연락해 주세요");
-  }
-}
-function copyPhoneNumber() {
-  const phone = "010-4174-9812";
-  const done = () => showToast("010-4174-9812 번호를 복사했어요");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(phone).then(done).catch(() => fallbackCopyText(phone, done));
-  } else {
-    fallbackCopyText(phone, done);
-  }
+  } catch (e) { copied = false; }
+  selectPhoneNumber();
+  showToast(copied ? "010-4174-9812 번호를 복사했어요" : "번호를 선택했어요. 길게 눌러 복사해 주세요");
 }
 document.getElementById("openFaqTop").onclick = openFaqModal;
 document.getElementById("openFaqBtn").onclick = openFaqModal;
