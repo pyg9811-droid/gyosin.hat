@@ -1087,6 +1087,94 @@
     cursor: pointer;
     white-space: nowrap;
   }
+
+  /* ── 📜 이용약관 · 개인정보처리방침 (손님용) ─────────────────────── */
+  .site-footer .footer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 2px;
+    margin-top: 6px;
+  }
+  .site-footer .footer-link {
+    border: none;
+    background: none;
+    padding: 0 4px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    word-break: keep-all;
+  }
+  .site-footer .footer-link:active { color: var(--accent); }
+  .site-footer .footer-sep { color: var(--muted); opacity: 0.5; font-size: 12px; }
+  .terms-sheet { max-width: 560px; }
+  .terms-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .terms-body { display: flex; flex-direction: column; gap: 14px; }
+  .terms-sec h3 {
+    margin: 0 0 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .terms-sec p,
+  .terms-sec li {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .terms-sec ul {
+    margin: 4px 0 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .terms-sec ul ul { margin-top: 4px; padding-left: 14px; }
+  .terms-sec b { color: var(--ink); font-weight: 700; }
+  .terms-sec a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .terms-info {
+    list-style: none;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    gap: 4px !important;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .terms-info li b { display: inline-block; margin-right: 4px; }
+  .terms-note {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .terms-close { margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -1414,6 +1502,194 @@
   </div>
 </div>
 
+<!-- 이용약관 Modal (손님용) -->
+<div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="sheet terms-sheet">
+    <div class="sheet-head">
+      <h2 id="termsTitle">📜 이용약관</h2>
+      <button class="close-btn" data-close="termsModal" aria-label="이용약관 닫기">✕</button>
+    </div>
+    <div class="terms-meta">📅 시행일 2026년 12월 25일</div>
+    <div class="terms-body">
+      <section class="terms-sec">
+        <h3>제1조 (목적)</h3>
+        <p>이 약관은 대성물류(이하 "판매자")가 운영하는 경신모자 온라인 스토어(이하 "스토어")에서 제공하는 상품 판매 및 이와 관련된 서비스의 이용에 관하여 판매자와 이용자 간의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
+      </section>
+      <section class="terms-sec">
+        <h3>제2조 (정의)</h3>
+        <ul>
+          <li>"이용자"란 스토어에 접속하여 이 약관에 따라 상품과 서비스를 이용하는 분을 말합니다.</li>
+          <li>"주문"이란 이용자가 원하는 상품을 선택하여 장바구니 주문서를 문자·카카오톡 또는 전화로 판매자에게 보내 구매 의사를 표시하는 것을 말합니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제3조 (약관의 효력 및 변경)</h3>
+        <ul>
+          <li>이 약관은 스토어 화면에 게시되어 시행일부터 효력이 발생합니다.</li>
+          <li>판매자는 관련 법령을 위반하지 않는 범위에서 약관을 변경할 수 있으며, 변경하는 경우 시행일과 함께 스토어 화면에 게시합니다.</li>
+          <li>약관이 변경되기 전에 이미 성립한 주문에는 변경 전 약관을 적용합니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제4조 (회원가입 및 서비스 이용)</h3>
+        <ul>
+          <li>스토어는 회원가입 없이 누구나 이용할 수 있으며, 별도의 회원 계정을 두지 않습니다.</li>
+          <li>장바구니에 담은 내용은 이용자의 브라우저에만 저장되며, 판매자에게 자동으로 전송되지 않습니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제5조 (주문 및 계약의 성립)</h3>
+        <ul>
+          <li>이용자는 원하는 상품을 장바구니에 담은 뒤 <b>주문서를 복사</b>하여 문자·카카오톡 또는 전화(<a href="tel:01027189755">010-2718-9755</a>)로 판매자에게 보내 주시면 됩니다.</li>
+          <li>판매자는 주문을 확인한 뒤 <b>재고·총 금액·배송비·입금 계좌</b>를 안내합니다.</li>
+          <li>주문은 판매자가 주문을 확인하고 결제 방법을 안내한 뒤 이용자의 <b>입금이 확인된 때</b>에 성립합니다. (자동 카드 결제는 제공하지 않습니다.)</li>
+          <li>재고가 없거나 상품 정보가 잘못된 경우 판매자는 주문을 취소할 수 있으며, 이미 입금된 금액은 전액 환불합니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제6조 (가격 및 결제)</h3>
+        <ul>
+          <li>상품 가격은 스토어 화면에 표시된 금액을 기준으로 합니다.</li>
+          <li><b>3개 이상 구매 시 배송비 무료</b>이며, 2개 이하인 경우 배송비는 주문 확인 후 별도로 안내합니다.</li>
+          <li>결제는 계좌이체 등 판매자가 안내하는 방법으로 하며, 입금이 확인된 뒤 상품을 발송합니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제7조 (배송)</h3>
+        <ul>
+          <li>상품은 입금이 확인된 날부터 순서대로 발송하며, 배송 기간·택배사 등은 주문 확인 시 안내합니다.</li>
+          <li>받는 분의 주소·연락처가 잘못되어 생긴 문제는 이용자에게 책임이 있을 수 있습니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제8조 (청약의 철회 및 교환·반품)</h3>
+        <ul>
+          <li>이용자는 상품을 수령한 날부터 <b>7일 이내</b>에 교환·반품을 요청할 수 있습니다. (문의: <a href="tel:01027189755">010-2718-9755</a>)</li>
+          <li>단순 변심에 의한 교환·반품의 왕복 배송비는 이용자가 부담하며, <b>상품 불량·오배송</b>의 경우 판매자가 부담합니다.</li>
+          <li>상품에 부착된 <b>택을 제거</b>한 경우, <b>착용 흔적</b>이 있거나 상품이 <b>훼손</b>된 경우, 시간이 지나 재판매가 곤란한 경우에는 교환·반품이 제한될 수 있습니다.</li>
+          <li>환불은 반품 상품을 확인한 뒤 지체 없이 안내된 결제 수단으로 진행합니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제9조 (품절·재고 및 상품 정보)</h3>
+        <ul>
+          <li>일부 상품은 품절될 수 있으며, 정확한 사이즈·재고·실제 색상은 상품 번호와 함께 전화나 문자로 문의해 주시기 바랍니다.</li>
+          <li>상품 사진은 촬영 환경과 화면 설정에 따라 실제 색상과 다를 수 있습니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제10조 (개인정보 보호)</h3>
+        <p>판매자는 이용자의 개인정보를 개인정보처리방침에 따라 안전하게 처리하며, 자세한 내용은 스토어 하단의 '개인정보처리방침'에서 확인하실 수 있습니다.</p>
+      </section>
+      <section class="terms-sec">
+        <h3>제11조 (분쟁 해결 및 준거법)</h3>
+        <ul>
+          <li>이 약관은 대한민국 법률에 따라 해석되며, 전자상거래 등에서의 소비자보호에 관한 법률 등 관련 법령과 소비자분쟁해결기준에 따릅니다.</li>
+          <li>서비스 이용과 관련하여 분쟁이 생긴 경우 쌍방이 성실히 협의하여 해결하며, 협의가 이루어지지 않으면 관련 법령에 따른 절차를 따릅니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>제12조 (사업자 정보)</h3>
+        <ul class="terms-info">
+          <li><b>상호</b> 대성물류 (스토어명: 경신모자 온라인 스토어)</li>
+          <li><b>대표자</b> 박영규</li>
+          <li><b>사업자등록번호</b> 144-12-00827</li>
+          <li><b>사업장</b> 서울특별시 송파구 백제고분로18길 8-11, 103호(잠실동)</li>
+          <li><b>고객 문의</b> 주문·문의·교환·반품 <a href="tel:01027189755">010-2718-9755</a></li>
+          <li><b>개인정보 보호책임자</b> 박영규 (<a href="tel:01041749812">010-4174-9812</a>)</li>
+          <li><b>통신판매업 신고</b> 신고 절차 진행 예정 (신고증 발급 후 푸터에 표기 예정)</li>
+        </ul>
+      </section>
+      <p class="terms-note">부칙 · 이 약관은 2026년 12월 25일부터 시행합니다.</p>
+    </div>
+    <button type="button" class="btn-ghost terms-close" data-close="termsModal">닫기</button>
+  </div>
+</div>
+
+<!-- 개인정보처리방침 Modal (손님용) -->
+<div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="sheet terms-sheet">
+    <div class="sheet-head">
+      <h2 id="privacyTitle">🔐 개인정보처리방침</h2>
+      <button class="close-btn" data-close="privacyModal" aria-label="개인정보처리방침 닫기">✕</button>
+    </div>
+    <div class="terms-meta">📅 시행일 2026년 12월 25일</div>
+    <div class="terms-body">
+      <section class="terms-sec">
+        <p>대성물류(이하 "판매자")는 경신모자 온라인 스토어(이하 "스토어")를 이용하는 분들의 개인정보를 관련 법령에 따라 안전하게 보호합니다. 이 개인정보처리방침은 판매자가 어떤 개인정보를 어떤 목적으로, 어떻게 처리하는지 안내합니다.</p>
+      </section>
+      <section class="terms-sec">
+        <h3>1. 개인정보의 수집·이용 목적</h3>
+        <p>주문 확인, 상품 준비·배송, 교환·반품 및 고객 문의 응대 등 주문과 관련된 업무 처리에만 이용합니다.</p>
+      </section>
+      <section class="terms-sec">
+        <h3>2. 수집하는 개인정보 항목 및 수집 방법</h3>
+        <ul>
+          <li>스토어 홈페이지는 <b>회원가입이 없고 자체 서버에 개인정보를 저장하지 않습니다.</b> 장바구니에 담은 내용은 이용자의 브라우저(로컬 저장소)에만 저장되며 판매자에게 자동으로 전송되지 않습니다.</li>
+          <li>이용자가 주문·문의를 위해 <b>문자·카카오톡·전화로 직접 전달</b>하는 정보만 수집합니다: 성함, 연락처, 배송지, 주문 내역(상품명·수량·금액), 문의 내용.</li>
+          <li>홈페이지는 이용자를 식별하는 쿠키를 사용하지 않으며, 브라우저에 저장된 장바구니 정보는 이용자가 언제든 브라우저 저장소를 비워 삭제할 수 있습니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>3. 개인정보의 보유 및 이용 기간</h3>
+        <ul>
+          <li>수집한 개인정보는 수집·이용 목적이 달성되면 지체 없이 파기합니다.</li>
+          <li>다만 관련 법령(전자상거래 등에서의 소비자보호에 관한 법률)에 따라 아래 기록은 해당 기간 동안 보존합니다.
+            <ul>
+              <li>계약 또는 청약철회 등에 관한 기록: <b>5년</b></li>
+              <li>대금결제 및 재화 등의 공급에 관한 기록: <b>5년</b></li>
+              <li>소비자 불만 또는 분쟁처리에 관한 기록: <b>3년</b></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>4. 개인정보의 제3자 제공</h3>
+        <ul>
+          <li>판매자는 이용자의 개인정보를 원칙적으로 제3자에게 제공하지 않습니다.</li>
+          <li>다만 <b>상품 배송을 위해 필요한 최소한의 범위</b>(성함·연락처·배송지)에서 택배사에 전달할 수 있으며, 그 밖에는 법령에 따른 경우를 제외하고 이용자의 동의 없이 제공하지 않습니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>5. 개인정보의 파기 절차 및 방법</h3>
+        <ul>
+          <li>보유 기간이 지나거나 처리 목적이 달성되면 지체 없이 파기합니다.</li>
+          <li>전자적 형태의 정보는 복구할 수 없는 방법으로 삭제하고, 종이에 출력된 정보는 분쇄합니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>6. 개인정보의 안전성 확보 조치</h3>
+        <ul>
+          <li>스토어는 개인정보를 저장하는 서버를 운영하지 않으며, 주문·문의로 전달받은 정보는 주문 확인·배송·고객 응대 목적으로만 사용합니다.</li>
+          <li>개인정보를 다루는 인원을 최소한으로 제한하고, 외부에 공개되지 않도록 관리합니다.</li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>7. 정보주체의 권리·의무 및 행사 방법</h3>
+        <ul>
+          <li>이용자는 언제든지 본인의 개인정보 열람·정정·삭제·처리 정지를 요청할 수 있으며, 아래 고객 문의로 연락 주시면 지체 없이 조치합니다.</li>
+          <li>고객 문의: <a href="tel:01027189755">010-2718-9755</a></li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>8. 개인정보 보호책임자</h3>
+        <ul class="terms-info">
+          <li><b>성명</b> 박영규 (대성물류 대표)</li>
+          <li><b>연락처</b> <a href="tel:01041749812">010-4174-9812</a></li>
+        </ul>
+      </section>
+      <section class="terms-sec">
+        <h3>9. 고지의 의무</h3>
+        <ul>
+          <li>이 개인정보처리방침은 <b>2026년 12월 25일</b>부터 시행합니다.</li>
+          <li>내용이 변경될 경우 스토어 화면을 통해 안내드립니다.</li>
+        </ul>
+      </section>
+    </div>
+    <button type="button" class="btn-ghost terms-close" data-close="privacyModal">닫기</button>
+  </div>
+</div>
+
 <!-- 고객 문의 · 도움말 (손님용) -->
 <section class="help-section" id="helpSection" aria-label="고객 문의 및 자주 묻는 질문">
   <div class="wrap">
@@ -1437,6 +1713,11 @@
       <span>사업자등록번호 144-12-00827</span>
       <span>사업장 서울특별시 송파구 백제고분로18길 8-11, 103호(잠실동)</span>
       <span>연락처 <a href="tel:01041749812">010-4174-9812</a></span>
+    </div>
+    <div class="footer-links">
+      <button type="button" class="footer-link" id="openTermsModal">이용약관</button>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <button type="button" class="footer-link" id="openPrivacyModal">개인정보처리방침</button>
     </div>
   </div>
 </footer>
@@ -2003,6 +2284,20 @@ function openKakaoGuide() {
   const m = document.getElementById("kakaoGuideModal");
   if (m) m.classList.add("open");
 }
+function openTermsModal() {
+  const m = document.getElementById("termsModal");
+  if (!m) return;
+  m.classList.add("open");
+  const sheet = m.querySelector(".sheet");
+  if (sheet) sheet.scrollTop = 0;
+}
+function openPrivacyModal() {
+  const m = document.getElementById("privacyModal");
+  if (!m) return;
+  m.classList.add("open");
+  const sheet = m.querySelector(".sheet");
+  if (sheet) sheet.scrollTop = 0;
+}
 /* 번호 복사 — 미니앱 화면에서는 clipboard 객체를 쓸 수 없어서,
    번호를 선택(길게 눌러 복사 가능)해 두고 가능한 곳에서는 execCommand로 한 번에 복사한다. */
 function selectPhoneNumber() {
@@ -2037,6 +2332,8 @@ function copyPhoneNumber() {
 }
 document.getElementById("openFaqTop").onclick = openFaqModal;
 document.getElementById("openFaqBtn").onclick = openFaqModal;
+document.getElementById("openTermsModal").onclick = openTermsModal;
+document.getElementById("openPrivacyModal").onclick = openPrivacyModal;
 document.getElementById("openFaqFromCart").onclick = () => {
   document.getElementById("cartModal").classList.remove("open");
   openFaqModal();
@@ -2090,6 +2387,13 @@ document.querySelectorAll("[data-close]").forEach(btn => {
 });
 document.querySelectorAll(".modal-backdrop").forEach(bd => {
   bd.onclick = (e) => { if (e.target === bd) bd.classList.remove("open"); };
+});
+/* ESC 키 — 열려 있는 모달 중 맨 위의 것을 닫는다 */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" && e.key !== "Esc") return;
+  const open = document.querySelectorAll(".modal-backdrop.open");
+  if (!open.length) return;
+  open[open.length - 1].classList.remove("open");
 });
 
 /* ── 📊 매출관리 (관리자 전용) ─────────────────────────────────────
